@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# VS Code
+.vscode/
+
+# Environment
+.env
+
+# SQLite
+*.db
+*.sqlite3
+
+# Generated media
+uploads/*
+outputs/*
+
+# Keep folders
+!uploads/.gitkeep
+!outputs/.gitkeep
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
