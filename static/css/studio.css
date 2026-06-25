@@ -1,0 +1,540 @@
+/* ===========================================================
+   WaveSpeed Studio
+   studio.css
+   =========================================================== */
+
+:root {
+
+    --bg: #171a1f;
+    --panel: #232831;
+    --panel-light: #2b313c;
+    --border: #3a404b;
+
+    --text: #eef2f7;
+    --muted: #9aa5b5;
+
+    --accent: #4f8cff;
+    --accent-hover: #71a6ff;
+
+    --success: #3fb950;
+    --danger: #d9534f;
+
+    --radius: 14px;
+
+    --shadow:
+        0 12px 32px rgba(0,0,0,.35);
+
+    --transition: .20s ease;
+}
+
+/* ===========================================================
+   Base
+   =========================================================== */
+
+html,
+body {
+
+    height: 100%;
+}
+
+body {
+
+    margin: 0;
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    font-family:
+        "Segoe UI",
+        Inter,
+        Roboto,
+        sans-serif;
+
+    overflow: hidden;
+}
+
+/* ===========================================================
+   Scrollbars
+   =========================================================== */
+
+::-webkit-scrollbar {
+
+    width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: #444b58;
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+    background: #596273;
+}
+
+/* ===========================================================
+   Layout
+   =========================================================== */
+
+.studio-app {
+
+    display: flex;
+    flex-direction: column;
+
+    height: 100vh;
+}
+
+.studio-header {
+
+    height: 64px;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 24px;
+
+    border-bottom: 1px solid var(--border);
+
+    background: #1d2128;
+}
+
+.studio-brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: .75rem;
+
+    font-size: 1.25rem;
+
+    font-weight: 600;
+}
+
+.studio-brand i {
+
+    color: var(--accent);
+}
+
+.studio-header-buttons {
+
+    display: flex;
+    gap: .75rem;
+}
+
+.studio-main {
+
+    flex: 1;
+
+    display: grid;
+
+    grid-template-columns: 320px 1fr;
+
+    gap: 24px;
+
+    padding: 24px;
+
+    overflow: auto;
+}
+
+/* ===========================================================
+   Panels
+   =========================================================== */
+
+.studio-panel {
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    padding: 20px;
+
+    box-shadow: var(--shadow);
+}
+
+.studio-panel h5 {
+
+    margin-bottom: 18px;
+
+    font-weight: 600;
+}
+
+/* ===========================================================
+   Sidebar
+   =========================================================== */
+
+.studio-sidebar {
+
+    display: flex;
+    flex-direction: column;
+}
+
+.image-info {
+
+    display: grid;
+
+    grid-template-columns: auto 1fr;
+
+    gap: .5rem 1rem;
+
+    margin: 0;
+}
+
+.image-info dt {
+
+    color: var(--muted);
+
+    font-weight: 600;
+}
+
+.image-info dd {
+
+    margin: 0;
+}
+
+/* ===========================================================
+   Drop Zone
+   =========================================================== */
+
+#drop-zone {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 240px;
+
+    border: 2px dashed #556070;
+
+    border-radius: var(--radius);
+
+    cursor: pointer;
+
+    transition: var(--transition);
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.02),
+            rgba(255,255,255,0)
+        );
+}
+
+#drop-zone:hover {
+
+    border-color: var(--accent);
+
+    background: rgba(79,140,255,.08);
+}
+
+#drop-zone.dragover {
+
+    border-color: var(--accent);
+
+    background: rgba(79,140,255,.15);
+
+    transform: scale(1.01);
+}
+
+.drop-zone-content {
+
+    color: var(--muted);
+}
+
+.drop-zone-content i {
+
+    color: var(--accent);
+
+    margin-bottom: 12px;
+}
+
+#image-preview {
+
+    width: 100%;
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+}
+
+/* ===========================================================
+   Workspace
+   =========================================================== */
+
+.studio-workspace {
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+/* ===========================================================
+   Forms
+   =========================================================== */
+
+.form-control,
+.form-select {
+
+    background: var(--panel-light);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+}
+
+.form-control:focus,
+.form-select:focus {
+
+    background: var(--panel-light);
+
+    color: white;
+
+    border-color: var(--accent);
+
+    box-shadow: 0 0 0 .2rem rgba(79,140,255,.15);
+}
+
+textarea {
+
+    resize: vertical;
+}
+
+.character-counter {
+
+    text-align: right;
+
+    margin-top: 6px;
+
+    color: var(--muted);
+
+    font-size: .85rem;
+}
+
+/* ===========================================================
+   Buttons
+   =========================================================== */
+
+.btn-primary {
+
+    background: var(--accent);
+
+    border: none;
+}
+
+.btn-primary:hover {
+
+    background: var(--accent-hover);
+}
+
+.btn-outline-light {
+
+    border-color: #5d6674;
+
+    color: #d7dce4;
+}
+
+/* ===========================================================
+   Status
+   =========================================================== */
+
+.progress {
+
+    height: 10px;
+
+    background: #1a1d22;
+}
+
+.progress-bar {
+
+    background: var(--accent);
+
+    transition: width .35s ease;
+}
+
+#status-text {
+
+    color: var(--muted);
+}
+
+/* ===========================================================
+   Video
+   =========================================================== */
+
+#video-placeholder {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    min-height: 320px;
+
+    border: 2px dashed var(--border);
+
+    border-radius: var(--radius);
+
+    color: var(--muted);
+
+    gap: 12px;
+}
+
+#result-video {
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    background: black;
+}
+
+/* ===========================================================
+   Footer
+   =========================================================== */
+
+.studio-footer {
+
+    height: 34px;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 18px;
+
+    border-top: 1px solid var(--border);
+
+    background: #1d2128;
+
+    color: var(--muted);
+
+    font-size: .85rem;
+}
+
+/* ===========================================================
+   Overlay
+   =========================================================== */
+
+#loading-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0,0,0,.55);
+
+    backdrop-filter: blur(4px);
+
+    z-index: 3000;
+}
+
+#loading-overlay.hidden {
+
+    display: none;
+}
+
+.loading-box {
+
+    width: 340px;
+
+    text-align: center;
+
+    padding: 28px;
+
+    border-radius: var(--radius);
+
+    background: var(--panel);
+
+    box-shadow: var(--shadow);
+}
+
+/* ===========================================================
+   Bootstrap Components
+   =========================================================== */
+
+.modal-content,
+.offcanvas {
+
+    background: var(--panel);
+
+    color: var(--text);
+}
+
+.offcanvas {
+
+    border-left: 1px solid var(--border);
+}
+
+.btn-close {
+
+    filter: invert(1);
+}
+
+/* ===========================================================
+   Utilities
+   =========================================================== */
+
+.hidden {
+
+    display: none !important;
+}
+
+/* ===========================================================
+   Responsive
+   =========================================================== */
+
+@media (max-width: 992px) {
+
+    .studio-main {
+
+        grid-template-columns: 1fr;
+    }
+
+    .studio-sidebar {
+
+        order: 2;
+    }
+
+    .studio-workspace {
+
+        order: 1;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .studio-header {
+
+        padding: 0 12px;
+    }
+
+    .studio-brand span {
+
+        display: none;
+    }
+
+    .studio-main {
+
+        padding: 12px;
+
+        gap: 12px;
+    }
+
+}
